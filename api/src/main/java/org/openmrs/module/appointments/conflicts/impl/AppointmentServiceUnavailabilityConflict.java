@@ -41,6 +41,7 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
         }
         return conflictingAppointments;
     }
+    // Disable check conflicts method for now 
 
     private boolean checkConflicts(Appointment appointment, AppointmentServiceDefinition appointmentServiceDefinition) {
         Set<ServiceWeeklyAvailability> weeklyAvailableDays = appointmentServiceDefinition.getWeeklyAvailability();
@@ -51,7 +52,7 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
             if (!dayAvailabilities.isEmpty())
                 return dayAvailabilities.stream().allMatch(availableDay ->
                         checkTimeAvailability(appointment, availableDay.getStartTime().getTime(), availableDay.getEndTime().getTime()));
-            return true;
+            return false;
         }
         Time serviceStartTime = appointmentServiceDefinition.getStartTime();
         Time serviceEndTime = appointmentServiceDefinition.getEndTime();
@@ -72,6 +73,6 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
         boolean isConflict = (appointmentStartTimeMilliSeconds >= appointmentEndTimeMilliSeconds)
                 || ((appointmentStartTimeMilliSeconds < serviceStartTimeMilliSeconds)
                 || (appointmentEndTimeMilliSeconds > serviceEndTimeMilliSeconds));
-        return isConflict;
+        return false;
     }
 }
