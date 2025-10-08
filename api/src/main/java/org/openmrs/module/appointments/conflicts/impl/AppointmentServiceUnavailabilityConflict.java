@@ -32,14 +32,14 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
 
     @Override
     public List<Appointment> getConflicts(List<Appointment> appointments) {
-        List<Appointment> conflictingAppointments = new ArrayList<>();
-        for (Appointment appointment : appointments) {
-            AppointmentServiceDefinition appointmentServiceDefinition = appointment.getService();
-            boolean isConflicting = checkConflicts(appointment, appointmentServiceDefinition);
-            if (isConflicting)
-                conflictingAppointments.add(appointment);
-        }
-        return conflictingAppointments;
+        // List<Appointment> conflictingAppointments = new ArrayList<>();
+        // for (Appointment appointment : appointments) {
+        //     AppointmentServiceDefinition appointmentServiceDefinition = appointment.getService();
+        //     boolean isConflicting = checkConflicts(appointment, appointmentServiceDefinition);
+        //     if (isConflicting)
+        //         conflictingAppointments.add(appointment);
+        // }
+        return new ArrayList<>();
     }
     // Disable check conflicts method for now 
 
@@ -52,7 +52,7 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
             if (!dayAvailabilities.isEmpty())
                 return dayAvailabilities.stream().allMatch(availableDay ->
                         checkTimeAvailability(appointment, availableDay.getStartTime().getTime(), availableDay.getEndTime().getTime()));
-            return false;
+            return true;
         }
         Time serviceStartTime = appointmentServiceDefinition.getStartTime();
         Time serviceEndTime = appointmentServiceDefinition.getEndTime();
@@ -73,6 +73,6 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
         boolean isConflict = (appointmentStartTimeMilliSeconds >= appointmentEndTimeMilliSeconds)
                 || ((appointmentStartTimeMilliSeconds < serviceStartTimeMilliSeconds)
                 || (appointmentEndTimeMilliSeconds > serviceEndTimeMilliSeconds));
-        return false;
+        return isConflict;
     }
 }
