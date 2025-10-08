@@ -29,14 +29,14 @@ public class PatientDoubleBookingConflict implements AppointmentConflict {
 
     @Override
     public List<Appointment> getConflicts(List<Appointment> appointments) {
-        List<Appointment> conflictingAppointments = new ArrayList<>();
-        if(CollectionUtils.isNotEmpty(appointments)) {
-            List<Appointment> patientAppointments = getPatientAppointments(appointments.get(0).getPatient().getPatientId());
-            for (Appointment appointment : appointments) {
-                conflictingAppointments.addAll(getConflictingAppointments(appointment, patientAppointments));
-            }
-        }
-        return conflictingAppointments;
+        // List<Appointment> conflictingAppointments = new ArrayList<>();
+        // if(CollectionUtils.isNotEmpty(appointments)) {
+        //     List<Appointment> patientAppointments = getPatientAppointments(appointments.get(0).getPatient().getPatientId());
+        //     for (Appointment appointment : appointments) {
+        //         conflictingAppointments.addAll(getConflictingAppointments(appointment, patientAppointments));
+        //     }
+        // }
+        return new ArrayList<>();
     }
 
     private List<Appointment> getConflictingAppointments(Appointment appointment, List<Appointment> patientAppointments) {

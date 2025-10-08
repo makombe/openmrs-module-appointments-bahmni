@@ -33,13 +33,13 @@ public class AppointmentServiceUnavailabilityConflict implements AppointmentConf
     @Override
     public List<Appointment> getConflicts(List<Appointment> appointments) {
         List<Appointment> conflictingAppointments = new ArrayList<>();
-        for (Appointment appointment : appointments) {
-            AppointmentServiceDefinition appointmentServiceDefinition = appointment.getService();
-            boolean isConflicting = checkConflicts(appointment, appointmentServiceDefinition);
-            if (isConflicting)
-                conflictingAppointments.add(appointment);
-        }
-        return conflictingAppointments;
+        // for (Appointment appointment : appointments) {
+        //     AppointmentServiceDefinition appointmentServiceDefinition = appointment.getService();
+        //     boolean isConflicting = checkConflicts(appointment, appointmentServiceDefinition);
+        //     if (isConflicting)
+        //         conflictingAppointments.add(appointment);
+        // }
+        return new ArrayList<>();
     }
     // Disable check conflicts method for now 
 
